@@ -30,7 +30,7 @@
 - name: Linux/Unix | Download Packer archive
   ansible.builtin.get_url:
     url: "{{ packer_pkg_url }}"
-    dest: "/tmp/packer_{{ _packer_version }}_linux_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.zip"
+    dest: "/tmp/packer_{{ _packer_version }}_linux_{{ _packer_arch }}.zip"
     checksum: "{{ ('sha256:' + packer_checksum_url) if packer_checksum_verify else omit }}"
     mode: '0644'
   check_mode: false
@@ -38,7 +38,7 @@
 
 - name: Linux/Unix | Install Packer
   ansible.builtin.unarchive:
-    src: "/tmp/packer_{{ _packer_version }}_linux_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.zip"
+    src: "/tmp/packer_{{ _packer_version }}_linux_{{ _packer_arch }}.zip"
     dest: "{{ packer_path }}"
     mode: '0755'
     remote_src: true
