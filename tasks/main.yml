@@ -9,3 +9,4 @@
 
 - name: Install Packer plugins
   ansible.builtin.include_tasks: "packer-plugins-{{ _base_os[ansible_facts['system']] | default('Linux-Unix') }}.yml"
+  when: packer_plugins | length > 0
