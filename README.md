@@ -7,7 +7,7 @@ This role provide a compliance for install packer on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.9. Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.packer` to install the role on your system.
 
 Elevated privileges (`become: true`) are required on Linux/Unix systems as Packer is installed in `/usr/local/bin/`.
@@ -74,7 +74,7 @@ This role can also install a specific version of packer.
 - hosts: localhost
   become: true
   roles:
-    - role: ansible-role-packer
+    - role: diodonfrost.packer
       vars:
         packer_version: 1.2.5
 ```
